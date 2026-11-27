@@ -151,7 +151,7 @@ latency {text['mean_latency_s']:.3f} s.
 - throughput: {video['fps']} FPS на CPU;
 - latency: {video['latency_s']} s.
 
-![Детекция на первом кадре]({ROOT}/artifacts/eval/video-detection.png)
+![Детекция на первом кадре](../artifacts/eval/video-detection.png)
 
 ### 4.5 Локальная LLM
 
@@ -194,7 +194,7 @@ FastAPI-приложение: `src/block1/api.py`.
 детектор — dog 0.99, локальная LLM — `Paris.`. Тесты API: 8 быстрых на fake
 registry + 2 slow-теста с реальной моделью, все прошли.
 
-![Swagger UI]({ROOT}/artifacts/eval/api-docs.png)
+![Swagger UI](../artifacts/eval/api-docs.png)
 
 ## 7. Сложности и решения
 
@@ -268,6 +268,7 @@ CI устанавливает `requirements-ci.txt`, запускает `ruff` �
             str(PDF),
         ],
         check=True,
+        cwd=ROOT / "docs",
     )
     print(json.dumps({"markdown": str(REPORT), "pdf": str(PDF)}, ensure_ascii=False))
 

@@ -123,7 +123,7 @@ latency 0.210 s.
 - throughput: 1.38 FPS на CPU;
 - latency: 34.7237 s.
 
-![Детекция на первом кадре](/Users/vyacheslav/Documents/se/block1-multimodal/artifacts/eval/video-detection.png)
+![Детекция на первом кадре](../artifacts/eval/video-detection.png)
 
 ### 4.5 Локальная LLM
 
@@ -170,7 +170,7 @@ FastAPI-приложение: `src/block1/api.py`.
 детектор — dog 0.99, локальная LLM — `Paris.`. Тесты API: 8 быстрых на fake
 registry + 2 slow-теста с реальной моделью, все прошли.
 
-![Swagger UI](/Users/vyacheslav/Documents/se/block1-multimodal/artifacts/eval/api-docs.png)
+![Swagger UI](../artifacts/eval/api-docs.png)
 
 ## 7. Сложности и решения
 
