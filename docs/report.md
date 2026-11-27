@@ -172,7 +172,20 @@ registry + 2 slow-теста с реальной моделью, все прош
 
 ![Swagger UI](/Users/vyacheslav/Documents/se/block1-multimodal/artifacts/eval/api-docs.png)
 
-## 7. Ограничения
+## 7. Сложности и решения
+
+- **Keras 3 vs Transformers.** Установленный TensorFlow использует Keras 3, а
+  Transformers ожидает `tf-keras` для TF-бэкенда. Решение: `USE_TF=0` и явный
+  `framework="pt"` для HF-пайплайнов; TensorFlow остаётся только для ImageNet.
+- **Слабый детектор.** FasterRCNN MobileNetV3 назвал самоедскую собаку `cat`
+  с уверенностью 0.95. Решение: заменён на FasterRCNN ResNet50 FPN v2 —
+  `dog` 0.99; старый результат не выдаётся за успешный.
+- **Ложное срабатывание.** Сильный детектор всё ещё даёт `frisbee` 0.82 на
+  языке собаки; порог 0.5 не поднят, ошибка отражена в ограничениях.
+- **CPU-скорость.** Детекция видео на CPU даёт 1.38 FPS; для production нужен
+  GPU/батчинг, поэтому offline-метрика не называется real-time.
+
+## 8. Ограничения
 
 - Samples малы; это проверка работоспособности готовых моделей, не benchmark.
 - `whisper-tiny` заметно слабее больших Whisper; WER намеренно не скрывается.
@@ -185,7 +198,7 @@ registry + 2 slow-теста с реальной моделью, все прош
 - LLM-проверки короткие и проверяют instruction-following, а не общие знания.
 - CPU/RSS измерены для одного процесса и не являются production-замером.
 
-## 8. Воспроизведение
+## 9. Воспроизведение
 
 ```sh
 uv venv .venv --python 3.12
@@ -200,7 +213,7 @@ scripts/start_llm.sh &          # локальная LLM на :8090
 Тесты: `PYTHONPATH=src .venv/bin/pytest` (8 быстрых, веса не нужны) и
 `PYTHONPATH=src .venv/bin/pytest -m slow` (2 теста с реальной моделью).
 
-## 9. Репозиторий и CI
+## 10. Репозиторий и CI
 
 Код, тесты и GitHub Actions лежат в репозитории
 [SlavikJunior/block1-multimodal](https://github.com/SlavikJunior/block1-multimodal).
