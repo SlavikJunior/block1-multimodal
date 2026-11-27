@@ -47,9 +47,19 @@ GitHub Actions использует `requirements-ci.txt`: API-тесты под
 
 ## Результаты
 
+| Модальность | Метрика | Значение |
+|---|---|---|
+| Текст | accuracy | 83.3% (10/12) |
+| Аудио | mean WER | 0.000 (3/3) |
+| Изображение | top-1 / top-5 | 100% / 100% (4/4) |
+| Видео | кадры с детекцией | 48/48, dog score 0.902 |
+| LLM | pass | 3/3 |
+| API | p95 latency / RSS | 7.61 s / 2068.9 MB |
+
 Метрики и ограничения — в [`docs/report.pdf`](docs/report.pdf) и
 [`docs/report.md`](docs/report.md); сырые числа — в
-`artifacts/eval/results.json`.
+`artifacts/eval/results.json`. Репозиторий:
+<https://github.com/SlavikJunior/block1-multimodal>.
 
 ## Структура
 
