@@ -78,6 +78,30 @@ def main() -> None:
 | Видео | FasterRCNN ResNet50 FPN v2 (COCO) | PyTorch/torchvision | Готовая детекция без обучения |
 | LLM | Qwen3-4B Q4_K_M | llama.cpp | Локальный GGUF, 4B, без внешнего API |
 
+### 2.1 Как работают модели
+
+- **RuBERT-tiny sentiment.** Трёхслойный BERT-энкодер превращает текст в
+  контекстные эмбеддинги; classification head выдаёт логиты `negative /
+  neutral / positive`, softmax — уверенность. Модель малая (312 hidden), поэтому
+  работает на CPU, но хуже ловит тонкий нейтральный тон.
+- **Whisper-tiny.** Encoder-decoder Transformer: log-mel спектрограмма
+  кодируется, decoder авторегрессионно выдаёт токены текста. Multilingual
+  веса позволяют распознавать речь без отдельного языкового пайплайна.
+- **MobileNetV2.** Свёрточная сеть с inverted residual и depthwise-свёртками;
+  лёгкая по параметрам, обучена на ImageNet-1k, поэтому возвращает 1000
+  английских классов, а не произвольные подписи.
+- **FasterRCNN ResNet50 FPN v2.** ResNet50+FPN строит карты признаков, RPN
+  предлагает регионы, ROI-head уточняет класс и рамку. Обучен на COCO, поэтому
+  классы ограничены 80 категориями.
+- **Qwen3-4B.** Decoder-only Transformer; GGUF Q4_K_M хранит веса в 4-битном
+  квантовании, llama.cpp выполняет inference на CPU/Metal и отдаёт
+  OpenAI-совместимый `/v1/chat/completions`.
+
+Преимущества выбранных библиотек: Hugging Face даёт готовые pipelines и
+tokenizer, Keras Applications — одну строку для ImageNet-модели, torchvision —
+reference-реализации детекторов с предобученными весами. Ни одна модель не
+обучалась и не дообучалась.
+
 ## 3. Данные
 
 Samples лежат в `data/samples/`; манифест с SHA256 — `manifest.json`.
