@@ -1,0 +1,315 @@
+{
+  "text": {
+    "model": "cointegrated/rubert-tiny-sentiment-balanced",
+    "framework": "huggingface-transformers",
+    "samples": 12,
+    "accuracy": 0.8333,
+    "mean_latency_s": 0.2103,
+    "details": [
+      {
+        "id": "t01",
+        "text": "Отличный товар, всё пришло быстро и в идеальном состоянии.",
+        "label": "positive",
+        "predicted": "positive",
+        "score": 0.9969,
+        "latency_s": 2.2856
+      },
+      {
+        "id": "t02",
+        "text": "Очень доволен покупкой, рекомендую всем друзьям.",
+        "label": "positive",
+        "predicted": "positive",
+        "score": 0.8871,
+        "latency_s": 0.0331
+      },
+      {
+        "id": "t03",
+        "text": "Качество превзошло ожидания, спасибо большое!",
+        "label": "positive",
+        "predicted": "positive",
+        "score": 0.8866,
+        "latency_s": 0.0061
+      },
+      {
+        "id": "t04",
+        "text": "Прекрасная поддержка, помогли за пять минут.",
+        "label": "positive",
+        "predicted": "positive",
+        "score": 0.9564,
+        "latency_s": 0.0344
+      },
+      {
+        "id": "t05",
+        "text": "Ужасное качество, куртка разошлась после первой носки.",
+        "label": "negative",
+        "predicted": "negative",
+        "score": 0.9435,
+        "latency_s": 0.007
+      },
+      {
+        "id": "t06",
+        "text": "Заказ опоздал на две недели, поддержка не отвечает.",
+        "label": "negative",
+        "predicted": "negative",
+        "score": 0.6101,
+        "latency_s": 0.0048
+      },
+      {
+        "id": "t07",
+        "text": "Не рекомендую, деньги на ветер.",
+        "label": "negative",
+        "predicted": "negative",
+        "score": 0.4135,
+        "latency_s": 0.0343
+      },
+      {
+        "id": "t08",
+        "text": "Брак, возврат не приняли.",
+        "label": "negative",
+        "predicted": "negative",
+        "score": 0.7974,
+        "latency_s": 0.0358
+      },
+      {
+        "id": "t09",
+        "text": "Товар соответствует описанию.",
+        "label": "neutral",
+        "predicted": "positive",
+        "score": 0.8877,
+        "latency_s": 0.0358
+      },
+      {
+        "id": "t10",
+        "text": "Доставка в обычные сроки, упаковка целая.",
+        "label": "neutral",
+        "predicted": "positive",
+        "score": 0.7777,
+        "latency_s": 0.006
+      },
+      {
+        "id": "t11",
+        "text": "Курьер оставил посылку у двери.",
+        "label": "neutral",
+        "predicted": "neutral",
+        "score": 0.7412,
+        "latency_s": 0.0059
+      },
+      {
+        "id": "t12",
+        "text": "Цена средняя по рынку.",
+        "label": "neutral",
+        "predicted": "neutral",
+        "score": 0.8278,
+        "latency_s": 0.035
+      }
+    ]
+  },
+  "audio": {
+    "model": "openai/whisper-tiny",
+    "framework": "huggingface-transformers",
+    "samples": 3,
+    "mean_wer": 0.0,
+    "details": [
+      {
+        "id": "a01",
+        "reference": "The quick brown fox jumps over the lazy dog.",
+        "hypothesis": "the quick brown fox jumps over the lazy dog.",
+        "wer": 0.0,
+        "latency_s": 1.8399
+      },
+      {
+        "id": "a02",
+        "reference": "Machine learning models can recognize speech.",
+        "hypothesis": "Machine learning models can recognize speech.",
+        "wer": 0.0,
+        "latency_s": 0.105
+      },
+      {
+        "id": "a03",
+        "reference": "Local deployment keeps the data private.",
+        "hypothesis": "Local deployment keeps the data private.",
+        "wer": 0.0,
+        "latency_s": 0.0895
+      }
+    ]
+  },
+  "image": {
+    "model": "MobileNetV2 (ImageNet)",
+    "framework": "tensorflow-keras",
+    "samples": 4,
+    "top1_accuracy": 1.0,
+    "top5_accuracy": 1.0,
+    "details": [
+      {
+        "file": "dog.jpg",
+        "expected": [
+          "Siberian husky",
+          "Eskimo dog",
+          "dogsled",
+          "dingo",
+          "Samoyed",
+          "Pomeranian",
+          "keeshond",
+          "Arctic fox"
+        ],
+        "top1": {
+          "label": "n02111889",
+          "name": "Samoyed",
+          "score": 0.5864
+        },
+        "top5": [
+          "Samoyed",
+          "Pomeranian",
+          "Arctic fox",
+          "wallaby",
+          "keeshond"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "latency_s": 0.469
+      },
+      {
+        "file": "cat.png",
+        "expected": [
+          "tabby",
+          "Egyptian cat",
+          "tiger cat",
+          "cat"
+        ],
+        "top1": {
+          "label": "n02124075",
+          "name": "Egyptian_cat",
+          "score": 0.5899
+        },
+        "top5": [
+          "Egyptian cat",
+          "tabby",
+          "tiger cat",
+          "lynx",
+          "plastic bag"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "latency_s": 0.0281
+      },
+      {
+        "file": "astronaut.png",
+        "expected": [
+          "bulletproof vest",
+          "suit",
+          "military uniform",
+          "football helmet",
+          "space suit"
+        ],
+        "top1": {
+          "label": "n03379051",
+          "name": "football_helmet",
+          "score": 0.0759
+        },
+        "top5": [
+          "football helmet",
+          "wine bottle",
+          "jersey",
+          "bassoon",
+          "ski"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "latency_s": 0.0324
+      },
+      {
+        "file": "rocket.png",
+        "expected": [
+          "missile",
+          "projectile",
+          "rocket"
+        ],
+        "top1": {
+          "label": "n03773504",
+          "name": "missile",
+          "score": 0.2727
+        },
+        "top5": [
+          "missile",
+          "crane",
+          "drilling platform",
+          "projectile",
+          "space shuttle"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "latency_s": 0.0314
+      }
+    ]
+  },
+  "video": {
+    "model": "FasterRCNN ResNet50 FPN v2 (COCO)",
+    "framework": "pytorch-torchvision",
+    "frames": 48,
+    "fps": 1.38,
+    "frames_with_dog": 48,
+    "dog_detections": 67,
+    "mean_dog_score": 0.9018,
+    "label_counts": {
+      "dog": 48,
+      "frisbee": 26,
+      "cat": 19
+    },
+    "latency_s": 34.7237
+  },
+  "llm": {
+    "model": "Qwen3-4B-Q4_K_M via llama.cpp",
+    "framework": "llama.cpp",
+    "available": true,
+    "cases": 3,
+    "passed": 3,
+    "details": [
+      {
+        "prompt": "Reply with exactly one word: the capital of France is",
+        "expected": "paris",
+        "text": "Paris.",
+        "prompt_tokens": 23,
+        "completion_tokens": 3,
+        "latency_s": 0.079,
+        "model": "qwen3-4b",
+        "framework": "llama.cpp",
+        "passed": true
+      },
+      {
+        "prompt": "What is 2 + 2? Reply with one digit.",
+        "expected": "4",
+        "text": "4",
+        "prompt_tokens": 25,
+        "completion_tokens": 2,
+        "latency_s": 0.0331,
+        "model": "qwen3-4b",
+        "framework": "llama.cpp",
+        "passed": true
+      },
+      {
+        "prompt": "Name the color of a clear daytime sky in one word.",
+        "expected": "blue",
+        "text": "Blue.",
+        "prompt_tokens": 24,
+        "completion_tokens": 3,
+        "latency_s": 0.0467,
+        "model": "qwen3-4b",
+        "framework": "llama.cpp",
+        "passed": true
+      }
+    ]
+  },
+  "infra": {
+    "cpu_percent_one_core": 936.74,
+    "rss_mb": 2442.9,
+    "wall_seconds": 42.16,
+    "machine": "Apple Silicon, macOS"
+  },
+  "product": {
+    "requests": 23,
+    "success_rate": 1.0,
+    "p50_latency_s": 0.0344,
+    "p95_latency_s": 2.2856,
+    "mean_latency_s": 1.7392
+  }
+}

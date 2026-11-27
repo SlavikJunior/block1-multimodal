@@ -1,0 +1,14 @@
+[
+  {
+    "id": "a01",
+    "text": "The quick brown fox jumps over the lazy dog."
+  },
+  {
+    "id": "a02",
+    "text": "Machine learning models can recognize speech."
+  },
+  {
+    "id": "a03",
+    "text": "Local deployment keeps the data private."
+  }
+]

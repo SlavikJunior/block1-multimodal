@@ -1,0 +1,1 @@
+{"text":"the quick brown fox jumps over the lazy dog.","audio_seconds":2.671,"latency_s":2.213,"model":"openai/whisper-tiny","framework":"huggingface-transformers"}

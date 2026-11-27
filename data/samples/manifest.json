@@ -1,0 +1,90 @@
+{
+  "files": {
+    "a01.wav": {
+      "bytes": 85542,
+      "sha256": "6bfd2a5b3ba8e73d19bed2a865fa8340673e127992c0e324c08e34f8aceafa2a"
+    },
+    "a02.wav": {
+      "bytes": 87890,
+      "sha256": "bb2ec4386819da56640b7dda208c4021d3b9e4ee1f0075dc17c8c05cc49f5a4e"
+    },
+    "a03.wav": {
+      "bytes": 79352,
+      "sha256": "b0597b831929f16d3cab92526fefa2803dc62c93390dbf53aad6d584a1ea12b0"
+    },
+    "astronaut.png": {
+      "bytes": 424520,
+      "sha256": "2418889d0d83962d51facc3832b55cf1849690018a1e873d1c551146555cd02f"
+    },
+    "audio_eval.json": {
+      "bytes": 255,
+      "sha256": "59712923e7031037aba1634403eb1613054ba1abfd7bde9d646aff29d5549071"
+    },
+    "cat.png": {
+      "bytes": 220782,
+      "sha256": "9540e8d656047041ae92c8c19f8aeb2baa4ede5a17030470e8a1cfc7bb26182a"
+    },
+    "clip.mp4": {
+      "bytes": 182918,
+      "sha256": "be13742be2eaa82d9499e57812e9912ec7bcc14a9fd538db5ff57161532626a3"
+    },
+    "dog.jpg": {
+      "bytes": 661378,
+      "sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a"
+    },
+    "manifest.json": {
+      "bytes": 2054,
+      "sha256": "7858cdaae641ff6c9c993252908e2ac8b452c3c57da8b4b765a437f44d1d366a"
+    },
+    "rocket.png": {
+      "bytes": 312541,
+      "sha256": "7a88c634b209f0edd7aa95dc8cd5a9f2cb8d09dd3fb176669dd389572846819c"
+    },
+    "text_eval.jsonl": {
+      "bytes": 1441,
+      "sha256": "ae009fefd3e48c65db0e730b24e711ed6111000fdbfba94ef30c653889ace2a9"
+    }
+  },
+  "images": {
+    "dog.jpg": {
+      "source": "https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg",
+      "expected": [
+        "Siberian husky",
+        "Eskimo dog",
+        "dogsled",
+        "dingo",
+        "Samoyed",
+        "Pomeranian",
+        "keeshond",
+        "Arctic fox"
+      ]
+    },
+    "cat.png": {
+      "source": "skimage:chelsea",
+      "expected": [
+        "tabby",
+        "Egyptian cat",
+        "tiger cat",
+        "cat"
+      ]
+    },
+    "astronaut.png": {
+      "source": "skimage:astronaut",
+      "expected": [
+        "bulletproof vest",
+        "suit",
+        "military uniform",
+        "football helmet",
+        "space suit"
+      ]
+    },
+    "rocket.png": {
+      "source": "skimage:rocket",
+      "expected": [
+        "missile",
+        "projectile",
+        "rocket"
+      ]
+    }
+  }
+}

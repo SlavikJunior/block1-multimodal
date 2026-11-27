@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Установить лёгкие зависимости для тестов API
+        run: pip install -r requirements-ci.txt
+      - name: Линтер
+        run: ruff check src tests scripts
+      - name: Тесты
+        run: pytest

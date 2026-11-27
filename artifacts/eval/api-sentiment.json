@@ -1,0 +1,1 @@
+{"label":"positive","score":0.9981,"scores":{"positive":0.9981,"neutral":0.0018,"negative":0.0001},"latency_s":2.8346,"model":"cointegrated/rubert-tiny-sentiment-balanced","framework":"huggingface-transformers"}

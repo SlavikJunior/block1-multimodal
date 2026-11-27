@@ -1,0 +1,19 @@
+[project]
+name = "block1-multimodal"
+version = "0.1.0"
+description = "Block 1 part 1: four content modalities plus a local open-source LLM"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not slow'"
+markers = [
+    "slow: требует скачанные веса и реальный inference",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

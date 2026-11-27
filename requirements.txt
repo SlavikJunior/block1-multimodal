@@ -1,0 +1,27 @@
+# Runtime API + модели (локальный запуск).
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.4
+httpx==0.28.1
+
+# Hugging Face: текст и аудио.
+transformers==4.47.1
+safetensors==0.4.5
+sentencepiece==0.2.0
+torch==2.5.1
+soundfile==0.12.1
+librosa==0.10.2.post1
+
+# TensorFlow: классификация изображений (Keras Applications).
+tensorflow==2.18.0
+
+# PyTorch/torchvision: детекция объектов на видео.
+torchvision==0.20.1
+
+# Данные, метрики, инфраструктура.
+pillow==11.0.0
+numpy==1.26.4
+scikit-image==0.25.0
+imageio[ffmpeg]==2.36.1
+psutil==6.1.1
