@@ -1,0 +1,44 @@
+digraph architecture {
+  graph [rankdir=TB, fontname="Arial", fontsize=15, nodesep=0.3, ranksep=0.4, bgcolor="white", pad=0.15];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=15, color="#4A5568", fillcolor="#EDF2F7", margin="0.14,0.08"];
+  edge [fontname="Arial", fontsize=12, color="#4A5568", arrowsize=0.7];
+
+  client [label="Клиент\ncurl / Swagger", fillcolor="#FEFCBF"];
+
+  subgraph cluster_api {
+    label="FastAPI — src/block1/api.py";
+    fontname="Arial";
+    fontsize=13;
+    color="#A0AEC0";
+    style="rounded,dashed";
+    api [label="6 маршрутов\nлимит 25 MiB\nвременный файл"];
+  }
+
+  registry [label="ModelRegistry\nленивая загрузка"];
+
+  hf [label="HF Transformers\nRuBERT, Whisper"];
+  tf [label="TensorFlow / Keras\nMobileNetV2"];
+  torch [label="PyTorch / torchvision\nFasterRCNN"];
+  llm [label="llama.cpp\nQwen3-4B (:8090)"];
+
+  samples [label="data/samples\nmanifest SHA256", shape=note, fillcolor="#E6FFFA"];
+  evaluate [label="evaluate.py\nметрики", fillcolor="#E9D8FD"];
+  artifacts [label="artifacts/eval\nJSON, PNG", shape=note, fillcolor="#E6FFFA"];
+
+  client -> api [label="HTTP"];
+  api -> registry [label="вызов"];
+  registry -> hf;
+  registry -> tf;
+  registry -> torch;
+  registry -> llm [label="HTTP"];
+  samples -> evaluate;
+  samples -> api [label="smoke", style=dashed];
+  evaluate -> registry [style=dashed];
+  api -> artifacts [label="smoke", style=dashed];
+  evaluate -> artifacts [style=dashed];
+
+  { rank=same; hf; tf; }
+  { rank=same; torch; llm; }
+  hf -> torch [style=invis];
+  tf -> llm [style=invis];
+}
