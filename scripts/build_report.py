@@ -11,6 +11,32 @@ RESULTS = ROOT / "artifacts" / "eval" / "results.json"
 REPORT = ROOT / "docs" / "report.md"
 PDF = ROOT / "docs" / "report.pdf"
 
+# Титульный лист выводится raw-блоком: pandoc собирает PDF через LaTeX,
+# а обычный markdown-заголовок попал бы в оглавление.
+TITLE_PAGE = r"""
+```{=latex}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\large Министерство науки и высшего образования Российской Федерации}\\[0.3em]
+{\large Казанский (Приволжский) федеральный университет}\\[0.3em]
+{\large Институт информационных технологий и интеллектуальных систем}\\[2.2em]
+{\Large\bfseries Блок 1, часть 1: четыре модальности и локальная LLM}\\[0.8em]
+{\large Отчёт по дисциплине «Программная инженерия»}\\[3em]
+{\large Выполнил: Романов Вячеслав Романович\par}
+{\large Группа: 11-412, 3 курс\par}
+{\large Проверил: Коростелева Диана Маратовна\par}
+{\large Работа выполнена самостоятельно\par}
+\vfill
+{\large Казань, 2026}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+```
+"""
+
 
 def table(headers: list[str], rows: list[list[object]]) -> str:
     lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(headers)) + "|"]
@@ -48,10 +74,7 @@ def main() -> None:
         for item in llm["details"]
     ]
 
-    markdown = f"""# Блок 1, часть 1: четыре модальности и локальная LLM
-
-Дата: 2026-11-27. Отчёт построен из `artifacts/eval/results.json`; числа не
-вводятся вручную.
+    markdown = f"""{TITLE_PAGE}# Блок 1, часть 1: четыре модальности и локальная LLM
 
 ## 1. Что сделано
 
@@ -254,7 +277,6 @@ CI устанавливает `requirements-ci.txt`, запускает `ruff` �
             "pandoc",
             str(REPORT),
             "--standalone",
-            "--toc",
             "--pdf-engine=tectonic",
             "-V",
             "mainfont=Arial",
